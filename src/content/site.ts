@@ -233,17 +233,4 @@ export const site = {
       unmute: 'Unmute hover sounds',
     },
   },
-
-  kitchenSink: {
-    title: 'Kitchen Sink',
-    subtitle: 'Nerd UI primitives — dev only',
-    dialogueHeadline: 'soft boy, loud notifications.',
-    dialogueSubline: 'the kind of page that feels like a Sunday morning save file.',
-    dialogueCta: '♡ subscribe on fansly',
-    windowBody: 'Window frame content area.',
-    statLabels: ['gaming', 'yapping', 'cooking', 'flirting', 'gacha'],
-    statValues: [7, 9, 2, 6, 8],
-    chipsLikes: ['anime', 'cozy games', 'late nights'],
-    chipsDislikes: ['spoilers', 'rudeness', 'mornings'],
-  },
 } as const;
