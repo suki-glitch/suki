@@ -1,0 +1,20 @@
+---
+import PixelLabel from '../ui/PixelLabel.astro';
+import { site } from '../../content/site.ts';
+
+const year = new Date().getFullYear();
+const { note, adultNotice, pixelLabel } = site.footer;
+---
+
+<footer
+  class="px-5 pt-10 pb-[max(2.5rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8"
+  style="border-top: 1px solid transparent; border-image: linear-gradient(90deg, transparent, color-mix(in oklab, var(--color-periwinkle) 35%, transparent), transparent) 1;"
+>
+  <div class="mx-auto flex w-full max-w-[1200px] flex-col items-center gap-2 text-center">
+    <p class="m-0 text-sm text-ink-soft">
+      {note} · {year}
+    </p>
+    <p class="m-0 text-xs text-ink-mute">{adultNotice}</p>
+    <PixelLabel text={pixelLabel} align="center" />
+  </div>
+</footer>

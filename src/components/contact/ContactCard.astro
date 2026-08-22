@@ -1,0 +1,80 @@
+---
+import type { Channel } from '../../content/site.ts';
+import IconFansly from '../icons/IconFansly.astro';
+import IconDiscord from '../icons/IconDiscord.astro';
+
+interface Props {
+  channel: Channel;
+}
+
+const { channel } = Astro.props;
+
+const icons = {
+  fansly: IconFansly,
+  discord: IconDiscord,
+} as const;
+
+const platformVars = {
+  fansly: '--color-platform-fansly',
+  discord: '--color-platform-discord',
+} as const;
+
+const Icon = icons[channel.icon];
+const platformVar = platformVars[channel.icon];
+const isSoon = Boolean(channel.comingSoon);
+
+const Tag = isSoon ? 'div' : 'a';
+const attrs = isSoon
+  ? { 'aria-disabled': true }
+  : {
+      href: channel.href,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    };
+
+const ariaLabel = isSoon
+  ? `${channel.label} — coming soon`
+  : `${channel.label} (opens in a new tab)`;
+---
+
+<Tag
+  {...attrs}
+  class:list={[
+    'contact-card group flex min-h-16 w-full items-center gap-4 rounded-[var(--radius-row)] px-5 py-4',
+    'glass-solid md:glass shadow-[var(--shadow-soft)]',
+    isSoon && 'cursor-default opacity-55 saturate-[0.6]',
+  ]}
+  aria-label={ariaLabel}
+>
+  <div
+    class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-soft"
+    style={`background: color-mix(in oklab, var(${platformVar}) 14%, transparent);`}
+    aria-hidden="true"
+  >
+    <Icon class="h-5 w-5" />
+  </div>
+
+  <div class="min-w-0 flex-1">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-lg text-ink-soft">{channel.label}</span>
+      {
+        isSoon && (
+          <span class="rounded-full bg-periwinkle/20 px-2 py-0.5 font-pixel text-[10px] tracking-[0.2em] text-ink-mute uppercase">
+            soon
+          </span>
+        )
+      }
+    </div>
+    <p class="m-0 text-[13px] text-ink-mute">
+      best for: {channel.bestFor}
+    </p>
+  </div>
+
+  {
+    !isSoon && (
+      <span class="contact-card__arrow shrink-0 text-lg text-ink-mute" aria-hidden="true">
+        →
+      </span>
+    )
+  }
+</Tag>

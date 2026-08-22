@@ -197,6 +197,27 @@
     opacity: 0;
     transition: opacity 220ms var(--ease-soft);
   }
+
+  .contact-card {
+    transition:
+      transform 220ms var(--ease-soft),
+      box-shadow 220ms var(--ease-soft);
+  }
+
+  @media (pointer: fine) {
+    .contact-card:not([aria-disabled='true']):hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .contact-card:not([aria-disabled='true']):hover .contact-card__arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  .contact-card__arrow {
+    transition: transform 220ms var(--ease-soft);
+  }
 }
 
 /* curseur étoile — desktop uniquement */
