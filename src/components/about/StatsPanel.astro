@@ -9,8 +9,8 @@ const { statsLabel, stats } = site.about;
 <div class="space-y-4">
   <PixelLabel text={statsLabel} />
   <div class="space-y-3">
-    {stats.map((stat) => (
-      <StatBar label={stat.label} value={stat.value} />
+    {stats.map((stat, i) => (
+      <StatBar label={stat.label} value={stat.value} revealDelay={i * 40} />
     ))}
   </div>
 </div>

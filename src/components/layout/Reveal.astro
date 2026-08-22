@@ -1,0 +1,18 @@
+---
+interface Props {
+  delay?: number;
+  statBar?: boolean;
+  class?: string;
+}
+
+const { delay = 0, statBar = false, class: className } = Astro.props;
+---
+
+<div
+  data-reveal
+  data-reveal-delay={delay}
+  {...statBar ? { 'data-stat-bar': true } : {}}
+  class:list={className}
+>
+  <slot />
+</div>

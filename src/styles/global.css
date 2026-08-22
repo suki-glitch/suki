@@ -133,6 +133,12 @@
     background: color-mix(in oklab, var(--color-sakura) 35%, transparent);
     color: var(--color-ink);
   }
+
+  #hero,
+  #about,
+  #contact {
+    scroll-margin-top: 96px;
+  }
 }
 
 @layer components {
@@ -217,6 +223,74 @@
 
   .contact-card__arrow {
     transition: transform 220ms var(--ease-soft);
+  }
+
+  [data-reveal] {
+    transition:
+      opacity 0.45s var(--ease-soft),
+      transform 0.45s var(--ease-soft);
+  }
+
+  html.js-ready [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  html.js-ready [data-reveal].is-revealed {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html.js-ready .stat-segment--fill {
+      opacity: 0;
+      transform: scaleY(0.5);
+      transform-origin: center bottom;
+      transition:
+        opacity 0.2s var(--ease-soft),
+        transform 0.2s var(--ease-soft);
+      transition-delay: calc(var(--seg, 0) * 40ms);
+    }
+
+    html.js-ready .is-stat-lit .stat-segment--fill {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+  }
+
+  .sound-toggle {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 70;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: none;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.72);
+    color: var(--color-ink-soft);
+    box-shadow: var(--shadow-soft);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: box-shadow 220ms var(--ease-soft);
+  }
+
+  .sound-toggle:hover {
+    box-shadow: var(--shadow-lift);
+  }
+
+  .sound-toggle:focus-visible {
+    outline: 2px solid var(--color-periwinkle);
+    outline-offset: 3px;
+  }
+}
+
+@media (pointer: fine) {
+  .sound-toggle {
+    display: flex;
   }
 }
 

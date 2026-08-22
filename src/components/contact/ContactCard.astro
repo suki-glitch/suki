@@ -45,6 +45,7 @@ const ariaLabel = isSoon
     isSoon && 'cursor-default opacity-55 saturate-[0.6]',
   ]}
   aria-label={ariaLabel}
+  {...(isSoon ? {} : { 'data-hover-sound': true })}
 >
   <div
     class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-ink-soft"

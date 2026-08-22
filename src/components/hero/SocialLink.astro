@@ -70,7 +70,7 @@ const linkAttrs = isSoon
     isSoon && 'social-link--soon cursor-default opacity-55 saturate-[0.6]',
   ]}
   aria-label={ariaLabel}
-  {...(isSoon ? { 'aria-disabled': true } : {})}
+  {...(isSoon ? { 'aria-disabled': true } : { 'data-hover-sound': true })}
 >
   <div class="flex min-w-0 flex-1 items-center gap-3 px-4 py-3">
     <div

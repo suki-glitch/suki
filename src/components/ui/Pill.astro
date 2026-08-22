@@ -44,11 +44,11 @@ const externalAttrs = external
 
 {
   href ? (
-    <a href={href} class={classes} {...externalAttrs}>
+    <a href={href} class={classes} data-hover-sound {...externalAttrs}>
       <slot />
     </a>
   ) : (
-    <button type="button" class={classes}>
+    <button type="button" class={classes} data-hover-sound>
       <slot />
     </button>
   )

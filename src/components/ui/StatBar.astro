@@ -3,15 +3,23 @@ interface Props {
   label: string;
   value: number;
   showValue?: boolean;
+  revealDelay?: number;
 }
 
-const { label, value, showValue = true } = Astro.props;
+const { label, value, showValue = true, revealDelay = 0 } = Astro.props;
 
 const clamped = Math.max(0, Math.min(10, Math.round(value)));
 const segments = Array.from({ length: 10 }, (_, i) => i < clamped);
 ---
 
-<div class="flex items-center gap-3" data-stat={label} data-stat-value={clamped}>
+<div
+  class="stat-bar flex items-center gap-3"
+  data-reveal
+  data-stat-bar
+  data-stat={label}
+  data-stat-value={clamped}
+  data-reveal-delay={revealDelay}
+>
   <span class="pixel-label w-16 shrink-0 normal-case">{label}</span>
   <div
     class="flex flex-1 gap-[3px]"
@@ -19,12 +27,13 @@ const segments = Array.from({ length: 10 }, (_, i) => i < clamped);
     aria-label={`${label}: ${clamped} out of 10`}
   >
     {
-      segments.map((filled) => (
+      segments.map((filled, i) => (
         <span
           class:list={[
-            'h-[14px] w-2 rounded-[3px]',
-            filled ? 'bg-sakura' : 'bg-periwinkle/20',
+            'stat-segment h-[14px] w-2 rounded-[3px]',
+            filled ? 'stat-segment--fill bg-sakura' : 'bg-periwinkle/20',
           ]}
+          style={`--seg: ${i}`}
         />
       ))
     }

@@ -1,5 +1,6 @@
 ---
 import WindowFrame from '../ui/WindowFrame.astro';
+import Reveal from '../layout/Reveal.astro';
 import CharacterSheet from './CharacterSheet.astro';
 import StatsPanel from './StatsPanel.astro';
 import ChipGroup from './ChipGroup.astro';
@@ -13,24 +14,30 @@ const { title, intro, likesLabel, likes, dislikesLabel, dislikes, facts, pixelLa
 <section id="about" class="px-5 py-16 sm:px-6 md:py-24 lg:px-8">
   <div class="mx-auto w-full max-w-[1200px]">
     <WindowFrame label={pixelLabel}>
-      <header class="space-y-4">
-        <h2 class="m-0 text-[28px] md:text-[40px]">{title}</h2>
-        <p class="m-0 max-w-[62ch] text-[15px] text-ink-soft md:text-base">{intro}</p>
-      </header>
+      <Reveal>
+        <header class="space-y-4">
+          <h2 class="m-0 text-[28px] md:text-[40px]">{title}</h2>
+          <p class="m-0 max-w-[62ch] text-[15px] text-ink-soft md:text-base">{intro}</p>
+        </header>
+      </Reveal>
 
-      <CharacterSheet />
+      <Reveal delay={60}>
+        <CharacterSheet />
+      </Reveal>
 
       <div class="mt-8 grid gap-8 md:grid-cols-2 md:gap-10">
         <StatsPanel />
-        <div class="space-y-6">
+        <Reveal delay={60} class="space-y-6">
           <ChipGroup label={likesLabel} items={likes} tone="mint" />
           <ChipGroup label={dislikesLabel} items={dislikes} tone="sakura" />
-        </div>
+        </Reveal>
       </div>
 
       <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {facts.map((fact) => (
-          <FactCard fact={fact} />
+        {facts.map((fact, i) => (
+          <Reveal delay={i * 60}>
+            <FactCard fact={fact} />
+          </Reveal>
         ))}
       </div>
     </WindowFrame>

@@ -60,7 +60,8 @@ export const site = {
     title: 'suki ♡ · links & about',
     description:
       'Soft-spoken otaku boy — links, a little about me, and a cozy corner to say hi. Fansly for the rest.',
-    url: '',
+    // URL canonique — doit correspondre à `site` dans astro.config.mjs
+    url: 'https://suki-glitch-suki.vercel.app',
     locale: 'en',
     noindex: false,
   },
@@ -224,6 +225,13 @@ export const site = {
     title: 'page not found',
     message: 'this save file does not exist — maybe the route got corrupted.',
     cta: 'back home',
+  },
+
+  a11y: {
+    soundToggle: {
+      mute: 'Mute hover sounds',
+      unmute: 'Unmute hover sounds',
+    },
   },
 
   kitchenSink: {
