@@ -8,9 +8,9 @@ import { site } from '../content/site.ts';
 const { pixelLabel, title, message, cta } = site.notFound;
 ---
 
-<BaseLayout title={`${title} — suki ♡`}>
+<BaseLayout title={`${title} — suki ♡`} noindex>
   <Blobs />
-  <main class="flex min-h-[100svh] items-center px-5 py-16 sm:px-6">
+  <main id="main-content" class="flex min-h-[100svh] items-center px-5 py-16 sm:px-6">
     <div class="mx-auto w-full max-w-md">
       <WindowFrame label={pixelLabel}>
         <div class="space-y-4 text-center">

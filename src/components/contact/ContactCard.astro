@@ -32,9 +32,7 @@ const attrs = isSoon
       rel: 'noopener noreferrer',
     };
 
-const ariaLabel = isSoon
-  ? `${channel.label} — coming soon`
-  : `${channel.label} (opens in a new tab)`;
+const ariaLabel = isSoon ? `${channel.label} — coming soon` : undefined;
 ---
 
 <Tag
@@ -60,22 +58,25 @@ const ariaLabel = isSoon
       <span class="text-lg text-ink-soft">{channel.label}</span>
       {
         isSoon && (
-          <span class="rounded-full bg-periwinkle/20 px-2 py-0.5 font-pixel text-[10px] tracking-[0.2em] text-ink-mute uppercase">
+          <span class="rounded-full bg-periwinkle/20 px-2 py-0.5 font-pixel text-[11px] tracking-[0.2em] text-ink-soft uppercase">
             soon
           </span>
         )
       }
     </div>
-    <p class="m-0 text-[13px] text-ink-mute">
+    <p class="m-0 text-[13px] text-ink-soft">
       best for: {channel.bestFor}
     </p>
   </div>
 
   {
     !isSoon && (
-      <span class="contact-card__arrow shrink-0 text-lg text-ink-mute" aria-hidden="true">
-        →
-      </span>
+      <>
+        <span class="contact-card__arrow shrink-0 text-lg text-ink-soft" aria-hidden="true">
+          →
+        </span>
+        <span class="sr-only">(opens in a new tab)</span>
+      </>
     )
   }
 </Tag>

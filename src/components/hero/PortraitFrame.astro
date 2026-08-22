@@ -10,10 +10,18 @@ interface Props {
   label: string;
   ratio?: '4/5' | '1/1' | '16/10';
   responsive?: boolean;
+  priority?: boolean;
   class?: string;
 }
 
-const { image, label, ratio, responsive = ratio === undefined, class: className } = Astro.props;
+const {
+  image,
+  label,
+  ratio,
+  responsive = ratio === undefined,
+  priority = false,
+  class: className,
+} = Astro.props;
 
 const fixedAspect: Record<NonNullable<Props['ratio']>, string> = {
   '4/5': 'aspect-[4/5]',
@@ -41,8 +49,8 @@ const fixedAspect: Record<NonNullable<Props['ratio']>, string> = {
             src={image}
             alt=""
             formats={['avif', 'webp']}
-            loading="eager"
-            fetchpriority="high"
+            loading={priority ? 'eager' : 'lazy'}
+            fetchpriority={priority ? 'high' : 'auto'}
             widths={[400, 600, 800, 1000, 1200]}
             sizes="(min-width: 1024px) 54vw, 100vw"
             class="h-full w-full object-cover"

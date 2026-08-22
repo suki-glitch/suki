@@ -44,11 +44,7 @@ const surfaceClass = isFeatured
   ? 'bg-sakura/8 shadow-[var(--shadow-glow)]'
   : 'glass-solid md:glass';
 
-const ariaLabel = isSoon
-  ? `${link.label} — coming soon`
-  : link.adult
-    ? `Suki on ${link.label} (18+, opens in a new tab)`
-    : `Suki on ${link.label} (opens in a new tab)`;
+const ariaLabel = isSoon ? `${link.label} — coming soon` : undefined;
 
 const Tag = isSoon ? 'div' : 'a';
 const linkAttrs = isSoon
@@ -88,14 +84,14 @@ const linkAttrs = isSoon
         </span>
         {
           link.adult && (
-            <span class="rounded-full bg-sakura/20 px-2 py-0.5 font-pixel text-[10px] tracking-[0.2em] text-ink-soft uppercase">
+            <span class="rounded-full bg-sakura/20 px-2 py-0.5 font-pixel text-[11px] tracking-[0.2em] text-ink-soft uppercase">
               18+
             </span>
           )
         }
         {
           isSoon && (
-            <span class="rounded-full bg-periwinkle/20 px-2 py-0.5 font-pixel text-[10px] tracking-[0.2em] text-ink-mute uppercase">
+            <span class="rounded-full bg-periwinkle/20 px-2 py-0.5 font-pixel text-[11px] tracking-[0.2em] text-ink-soft uppercase">
               soon
             </span>
           )
@@ -104,9 +100,14 @@ const linkAttrs = isSoon
           ✧
         </span>
       </div>
-      <p class="m-0 truncate text-xs text-ink-mute md:text-[13px]">{link.tagline}</p>
+      <p class="m-0 truncate text-[13px] text-ink-soft">{link.tagline}</p>
     </div>
   </div>
+  {
+    !isSoon && (
+      <span class="sr-only">(opens in a new tab)</span>
+    )
+  }
 
   <div
     class="relative w-[42%] shrink-0 self-stretch"

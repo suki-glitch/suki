@@ -8,8 +8,10 @@ import { site } from '../content/site.ts';
 ---
 
 <BaseLayout title={site.meta.title}>
-  <Hero />
-  <About />
-  <Contact />
+  <main id="main-content">
+    <Hero />
+    <About />
+    <Contact />
+  </main>
   <Footer />
 </BaseLayout>

@@ -33,6 +33,8 @@ const { title = site.meta.title, description, noindex } = Astro.props;
     <script>
       import '../scripts/site.ts';
     </script>
-    <script defer is:inline src="/_vercel/insights/script.js"></script>
+    {import.meta.env.PROD && (
+      <script defer is:inline src="/_vercel/insights/script.js"></script>
+    )}
   </body>
 </html>
