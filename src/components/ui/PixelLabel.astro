@@ -2,11 +2,12 @@
 interface Props {
   text: string;
   align?: 'left' | 'center';
+  class?: string;
 }
 
-const { text, align = 'left' } = Astro.props;
+const { text, align = 'left', class: className } = Astro.props;
 ---
 
-<p class:list={['pixel-label m-0', align === 'center' && 'text-center']}>
+<p class:list={['pixel-label m-0', align === 'center' && 'text-center', className]}>
   {text}
 </p>

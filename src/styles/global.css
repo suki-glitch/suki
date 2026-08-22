@@ -25,6 +25,13 @@
   --color-ink-soft: #5a5570;
   --color-ink-mute: #8e89a3;
 
+  /* — teintes plateforme (pastilles @ 14 % uniquement) — */
+  --color-platform-fansly: #1e90ff;
+  --color-platform-instagram: #e1306c;
+  --color-platform-tiktok: #25f4ee;
+  --color-platform-discord: #5865f2;
+  --color-platform-throne: #7c5cff;
+
   /* — typographie — */
   --font-display: 'Zen Maru Gothic', ui-rounded, system-ui, sans-serif;
   --font-body: 'Quicksand Variable', 'Quicksand', ui-rounded, system-ui, sans-serif;
@@ -54,6 +61,18 @@
       opacity: 0;
     }
   }
+
+  @keyframes scroll-hint {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  --animate-scroll-hint: scroll-hint 2.4s var(--ease-soft) infinite;
 }
 
 @layer base {
@@ -142,6 +161,41 @@
     .pixel-label {
       font-size: 11px;
     }
+  }
+
+  .social-link {
+    transition:
+      transform 220ms var(--ease-soft),
+      box-shadow 220ms var(--ease-soft);
+  }
+
+  @media (pointer: fine) {
+    .social-link:not(.social-link--soon):hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .social-link:not(.social-link--soon):hover .social-link__thumb-img {
+      transform: scale(1.05);
+    }
+
+    .social-link:not(.social-link--soon):hover .social-link__icon {
+      transform: rotate(-6deg);
+    }
+
+    .social-link:not(.social-link--soon):hover .social-link__star {
+      opacity: 1;
+    }
+  }
+
+  .social-link__thumb-img,
+  .social-link__icon {
+    transition: transform 220ms var(--ease-soft);
+  }
+
+  .social-link__star {
+    opacity: 0;
+    transition: opacity 220ms var(--ease-soft);
   }
 }
 

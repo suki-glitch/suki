@@ -78,6 +78,8 @@ export const site = {
       href: '{{ TODO: fansly url }}',
     },
     linksLabel: 'select a world →',
+    // Libellé du cadre portrait (micro-label nerd UI)
+    portraitLabel: 'portrait.png',
     // Illustration portrait du hero — undefined = fallback graphique
     illustration: undefined as ImageMetadata | undefined,
   },

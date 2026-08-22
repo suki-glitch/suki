@@ -1,0 +1,35 @@
+---
+import Chip from '../ui/Chip.astro';
+import { site } from '../../content/site.ts';
+
+interface Props {
+  centered?: boolean;
+  class?: string;
+}
+
+const { centered = false, class: className } = Astro.props;
+const { name, kana, traits } = site.profile;
+---
+
+<div class:list={['space-y-4', centered && 'text-center', className]}>
+  <div class="space-y-2">
+    <h1
+      class="m-0 font-display font-bold leading-[1.05] tracking-[0.02em] text-ink"
+      style="font-size: clamp(2.5rem, 6vw, 4.25rem);"
+    >
+      {name}
+    </h1>
+    <p class="m-0 text-[15px] tracking-[0.35em] text-ink-mute md:text-lg">{kana}</p>
+  </div>
+
+  <div
+    class:list={[
+      'flex flex-wrap gap-2',
+      centered ? 'justify-center' : 'justify-start',
+    ]}
+  >
+    {traits.map((trait) => (
+      <Chip tone="periwinkle">{trait}</Chip>
+    ))}
+  </div>
+</div>

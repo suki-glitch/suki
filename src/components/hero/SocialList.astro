@@ -1,0 +1,20 @@
+---
+import SocialLink from './SocialLink.astro';
+import type { SocialLink as SocialLinkType } from '../../content/site.ts';
+
+interface Props {
+  links: SocialLinkType[];
+}
+
+const { links } = Astro.props;
+---
+
+<ul class="m-0 flex list-none flex-col gap-3.5 p-0">
+  {
+    links.map((link) => (
+      <li>
+        <SocialLink link={link} />
+      </li>
+    ))
+  }
+</ul>

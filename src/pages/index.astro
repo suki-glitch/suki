@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/hero/Hero.astro';
+import { site } from '../content/site.ts';
 ---
 
-<BaseLayout title="Suki">
-  <h1>hello</h1>
+<BaseLayout title={site.meta.title}>
+  <Hero />
 </BaseLayout>

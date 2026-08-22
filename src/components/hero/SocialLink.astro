@@ -1,0 +1,143 @@
+---
+import type { SocialLink as SocialLinkType } from '../../content/site.ts';
+import IconFansly from '../icons/IconFansly.astro';
+import IconInstagram from '../icons/IconInstagram.astro';
+import IconTiktok from '../icons/IconTiktok.astro';
+import IconDiscord from '../icons/IconDiscord.astro';
+import IconThrone from '../icons/IconThrone.astro';
+import DottedGrid from '../deco/DottedGrid.astro';
+import { Picture } from 'astro:assets';
+
+interface Props {
+  link: SocialLinkType;
+}
+
+const { link } = Astro.props;
+
+const icons = {
+  fansly: IconFansly,
+  instagram: IconInstagram,
+  tiktok: IconTiktok,
+  discord: IconDiscord,
+  throne: IconThrone,
+} as const;
+
+const platformVars = {
+  fansly: '--color-platform-fansly',
+  instagram: '--color-platform-instagram',
+  tiktok: '--color-platform-tiktok',
+  discord: '--color-platform-discord',
+  throne: '--color-platform-throne',
+} as const;
+
+const Icon = icons[link.icon];
+const platformVar = platformVars[link.icon];
+
+const isSoon = Boolean(link.comingSoon);
+const isFeatured = Boolean(link.featured);
+
+const heightClass = isFeatured
+  ? 'min-h-[72px] lg:min-h-[80px]'
+  : 'min-h-[56px] md:min-h-[60px] lg:min-h-[68px]';
+
+const surfaceClass = isFeatured
+  ? 'bg-sakura/8 shadow-[var(--shadow-glow)]'
+  : 'glass-solid md:glass';
+
+const ariaLabel = isSoon
+  ? `${link.label} — coming soon`
+  : link.adult
+    ? `Suki on ${link.label} (18+, opens in a new tab)`
+    : `Suki on ${link.label} (opens in a new tab)`;
+
+const Tag = isSoon ? 'div' : 'a';
+const linkAttrs = isSoon
+  ? {}
+  : {
+      href: link.href,
+      target: '_blank',
+      rel: 'noopener noreferrer',
+    };
+---
+
+<Tag
+  {...linkAttrs}
+  class:list={[
+    'social-link group relative flex w-full overflow-hidden rounded-[var(--radius-row)]',
+    heightClass,
+    surfaceClass,
+    !isSoon && 'shadow-[var(--shadow-soft)]',
+    isSoon && 'social-link--soon cursor-default opacity-55 saturate-[0.6]',
+  ]}
+  aria-label={ariaLabel}
+  {...(isSoon ? { 'aria-disabled': true } : {})}
+>
+  <div class="flex min-w-0 flex-1 items-center gap-3 px-4 py-3">
+    <div
+      class="social-link__icon flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink-soft"
+      style={`background: color-mix(in oklab, var(${platformVar}) 14%, transparent);`}
+      aria-hidden="true"
+    >
+      <Icon class="h-5 w-5" />
+    </div>
+
+    <div class="min-w-0 flex-1">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[19px] font-medium tracking-[0.14em] text-ink-soft lg:text-[22px]">
+          {link.label}
+        </span>
+        {
+          link.adult && (
+            <span class="rounded-full bg-sakura/20 px-2 py-0.5 font-pixel text-[10px] tracking-[0.2em] text-ink-soft uppercase">
+              18+
+            </span>
+          )
+        }
+        {
+          isSoon && (
+            <span class="rounded-full bg-periwinkle/20 px-2 py-0.5 font-pixel text-[10px] tracking-[0.2em] text-ink-mute uppercase">
+              soon
+            </span>
+          )
+        }
+        <span class="social-link__star text-butter" aria-hidden="true">
+          ✧
+        </span>
+      </div>
+      <p class="m-0 truncate text-xs text-ink-mute md:text-[13px]">{link.tagline}</p>
+    </div>
+  </div>
+
+  <div
+    class="relative w-[42%] shrink-0 self-stretch"
+    style="-webkit-mask-image: linear-gradient(to left, black 55%, transparent 100%); mask-image: linear-gradient(to left, black 55%, transparent 100%);"
+    aria-hidden="true"
+  >
+    {
+      link.image ? (
+        <Picture
+          src={link.image}
+          alt=""
+          formats={['avif', 'webp']}
+          loading="lazy"
+          widths={[200, 400, 600, 800]}
+          sizes="42vw"
+          class="social-link__thumb-img h-full w-full object-cover"
+        />
+      ) : (
+        <div
+          class="relative flex h-full w-full items-center justify-center overflow-hidden"
+          style={`background: color-mix(in oklab, var(${platformVar}) 8%, var(--color-surface-solid));`}
+        >
+          <DottedGrid opacity={0.12} />
+          <span
+            class="social-link__thumb-img relative flex h-1/2 w-1/2 items-center justify-center opacity-[0.12]"
+            style={`color: var(${platformVar});`}
+          >
+            <Icon class="h-full w-full" />
+          </span>
+        </div>
+      )
+    }
+  </div>
+</Tag>

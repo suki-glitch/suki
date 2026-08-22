@@ -1,15 +1,17 @@
 ---
 interface Props {
   speaker: string;
+  solid?: boolean;
   class?: string;
 }
 
-const { speaker, class: className } = Astro.props;
+const { speaker, solid = false, class: className } = Astro.props;
 ---
 
 <div
   class:list={[
-    'relative rounded-[var(--radius-row)] glass p-5 pt-7 shadow-[var(--shadow-soft)]',
+    'relative rounded-[var(--radius-row)] p-5 pt-7 shadow-[var(--shadow-soft)]',
+    solid ? 'glass-solid md:glass' : 'glass',
     'shadow-[inset_0_0_0_1px_rgb(255_255_255/0.75),inset_0_0_0_5px_color-mix(in_oklab,var(--color-periwinkle)_35%,transparent)]',
     className,
   ]}
