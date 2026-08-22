@@ -1,0 +1,16 @@
+---
+import PixelLabel from '../ui/PixelLabel.astro';
+import StatBar from '../ui/StatBar.astro';
+import { site } from '../../content/site.ts';
+
+const { statsLabel, stats } = site.about;
+---
+
+<div class="space-y-4">
+  <PixelLabel text={statsLabel} />
+  <div class="space-y-3">
+    {stats.map((stat) => (
+      <StatBar label={stat.label} value={stat.value} />
+    ))}
+  </div>
+</div>

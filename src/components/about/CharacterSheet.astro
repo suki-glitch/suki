@@ -1,0 +1,35 @@
+---
+import PixelLabel from '../ui/PixelLabel.astro';
+import PortraitFrame from '../hero/PortraitFrame.astro';
+import WashiTape from '../deco/WashiTape.astro';
+import { site } from '../../content/site.ts';
+
+const { portrait, portraitLabel, sheetLabel, sheet } = site.about;
+---
+
+<div class="mt-8">
+  <PixelLabel text={sheetLabel} />
+
+  <div class="mt-4 grid gap-6 lg:grid-cols-[minmax(200px,280px)_1fr] lg:items-start">
+    <div class="relative mx-auto w-full max-w-[280px] lg:mx-0">
+      <PortraitFrame
+        image={portrait}
+        label={portraitLabel}
+        ratio="1/1"
+        responsive={false}
+      />
+      <WashiTape position="bottom-left" tone="mint" />
+    </div>
+
+    <dl class="m-0">
+      {
+        sheet.map((row) => (
+          <div class="grid gap-1 border-b border-dotted border-periwinkle/25 py-3 last:border-b-0 sm:grid-cols-[minmax(7rem,auto)_1fr] sm:gap-4 sm:py-3.5">
+            <dt class="pixel-label m-0 normal-case">{row.label}</dt>
+            <dd class="m-0 text-[15px] text-ink-soft md:text-base">{row.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</div>

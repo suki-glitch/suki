@@ -1,0 +1,38 @@
+---
+import WindowFrame from '../ui/WindowFrame.astro';
+import CharacterSheet from './CharacterSheet.astro';
+import StatsPanel from './StatsPanel.astro';
+import ChipGroup from './ChipGroup.astro';
+import FactCard from './FactCard.astro';
+import { site } from '../../content/site.ts';
+
+const { title, intro, likesLabel, likes, dislikesLabel, dislikes, facts, pixelLabel } =
+  site.about;
+---
+
+<section id="about" class="px-5 py-16 sm:px-6 md:py-24 lg:px-8">
+  <div class="mx-auto w-full max-w-[1200px]">
+    <WindowFrame label={pixelLabel}>
+      <header class="space-y-4">
+        <h2 class="m-0 text-[28px] md:text-[40px]">{title}</h2>
+        <p class="m-0 max-w-[62ch] text-[15px] text-ink-soft md:text-base">{intro}</p>
+      </header>
+
+      <CharacterSheet />
+
+      <div class="mt-8 grid gap-8 md:grid-cols-2 md:gap-10">
+        <StatsPanel />
+        <div class="space-y-6">
+          <ChipGroup label={likesLabel} items={likes} tone="mint" />
+          <ChipGroup label={dislikesLabel} items={dislikes} tone="sakura" />
+        </div>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {facts.map((fact) => (
+          <FactCard fact={fact} />
+        ))}
+      </div>
+    </WindowFrame>
+  </div>
+</section>

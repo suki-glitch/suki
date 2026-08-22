@@ -1,0 +1,66 @@
+---
+import type { Fact } from '../../content/site.ts';
+import { Picture } from 'astro:assets';
+import GlassCard from '../ui/GlassCard.astro';
+import DottedGrid from '../deco/DottedGrid.astro';
+import IconGamepad from '../icons/IconGamepad.astro';
+import IconCup from '../icons/IconCup.astro';
+import IconSparkle from '../icons/IconSparkle.astro';
+
+interface Props {
+  fact: Fact;
+}
+
+const { fact } = Astro.props;
+
+const icons = {
+  gamepad: IconGamepad,
+  cup: IconCup,
+  sparkle: IconSparkle,
+} as const;
+
+const gradients = {
+  gamepad: 'from-periwinkle/20 to-mint/15',
+  cup: 'from-butter/25 to-sakura/15',
+  sparkle: 'from-sakura/20 to-periwinkle/15',
+} as const;
+
+const Icon = icons[fact.icon];
+---
+
+<article
+  class="group transition-[transform,box-shadow] duration-[220ms] [transition-timing-function:var(--ease-soft)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]"
+>
+  <GlassCard solid padding="md" class="h-full space-y-4">
+  {
+    fact.image ? (
+      <div class="relative aspect-[3/2] overflow-hidden rounded-[var(--radius-thumb)]">
+        <Picture
+          src={fact.image}
+          alt=""
+          formats={['avif', 'webp']}
+          loading="lazy"
+          widths={[300, 400, 600]}
+          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          class="h-full w-full object-cover"
+        />
+      </div>
+    ) : (
+      <div
+        class:list={[
+          'relative flex aspect-[3/2] items-center justify-center overflow-hidden rounded-[var(--radius-thumb)] bg-gradient-to-br',
+          gradients[fact.icon],
+        ]}
+      >
+        <DottedGrid opacity={0.1} />
+        <Icon class="relative h-10 w-10 text-ink-soft/30" />
+      </div>
+    )
+  }
+
+  <div class="space-y-2">
+    <h3 class="m-0 text-base font-medium tracking-[0.02em] text-ink lowercase">{fact.title}</h3>
+    <p class="m-0 text-[15px] leading-[1.75] text-ink-soft">{fact.body}</p>
+  </div>
+  </GlassCard>
+</article>
