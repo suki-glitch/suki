@@ -31,56 +31,57 @@ export interface Stat {
 }
 
 export interface Fact {
-  icon: string;
+  icon: 'gamepad' | 'cup' | 'sparkle';
   title: string;
   body: string;
   image?: ImageMetadata;
 }
 
 export interface Channel {
-  icon: string;
+  icon: 'fansly' | 'discord';
   label: string;
   bestFor: string;
   href: string;
   comingSoon?: boolean;
 }
 
+// ─── Liens sociaux ───────────────────────────────────────────────────────────
+// Point unique : mets tes vraies URLs ici et tout le site se met à jour.
+export const links = {
+  fansly: 'https://fansly.com/suki',
+  instagram: 'https://www.instagram.com/sukiglitch/',
+  tiktok: 'https://www.tiktok.com/@sukiglitch',
+  throne: 'https://throne.com/suki',
+  discord: '',
+} as const;
+
 export const site = {
   meta: {
-    // Titre de l'onglet et balise <title> — max 60 caractères
-    title: '{{ TODO: meta title }}',
-    // Description pour Google et les réseaux — max 155 caractères
-    description: '{{ TODO: meta description }}',
-    // URL canonique de production — rempli en phase 9
+    title: 'suki ♡ · links & about',
+    description:
+      'Soft-spoken otaku boy — links, a little about me, and a cozy corner to say hi. Fansly for the rest.',
     url: '',
     locale: 'en',
     noindex: false,
   },
 
   profile: {
-    // Nom affiché dans le h1 du hero
     name: 'suki ♡',
-    // Ligne katakana sous le nom — à confirmer (C14)
     kana: 'スキ',
-    // 3 chips de personnalité visibles dans le hero (parmi : playful, sleepy, otaku, gamer, sweet, nerd)
     traits: ['playful', 'sleepy', 'otaku'],
   },
 
   hero: {
     pixelLabel: '♡ system.boot',
-    // 5–9 mots, 2 lignes max — qui il est, pas ce qu'il vend
-    headline: '{{ TODO: hero headline }}',
-    // 12–20 mots — ce qu'on trouve derrière le bouton Fansly
-    subline: '{{ TODO: hero subline }}',
+    headline: 'sleepy otaku boy with too many tabs open',
+    subline:
+      'Cozy pics, game clips, and late-night chatter — soft energy only, nothing loud on the timeline.',
     cta: {
-      // 2–4 mots — verbe doux, intention : s'abonner
-      label: '{{ TODO: cta label }}',
-      href: '{{ TODO: fansly url }}',
+      label: '♡ subscribe on fansly',
+      href: links.fansly,
     },
     linksLabel: 'select a world →',
-    // Libellé du cadre portrait (micro-label nerd UI)
     portraitLabel: 'portrait.png',
-    // Illustration portrait du hero — undefined = fallback graphique
     illustration: undefined as ImageMetadata | undefined,
   },
 
@@ -88,8 +89,8 @@ export const site = {
     {
       id: 'fansly',
       label: 'FANSLY',
-      tagline: '{{ TODO: fansly tagline }}',
-      href: '{{ TODO: fansly url }}',
+      tagline: 'daily posts & dms',
+      href: links.fansly,
       icon: 'fansly',
       featured: true,
       adult: true,
@@ -97,28 +98,28 @@ export const site = {
     {
       id: 'instagram',
       label: 'INSTAGRAM',
-      tagline: '{{ TODO: instagram tagline }}',
-      href: '{{ TODO: instagram url }}',
+      tagline: 'soft life stills',
+      href: links.instagram,
       icon: 'instagram',
     },
     {
       id: 'tiktok',
       label: 'TIKTOK',
-      tagline: '{{ TODO: tiktok tagline }}',
-      href: '{{ TODO: tiktok url }}',
+      tagline: 'short chaotic clips',
+      href: links.tiktok,
       icon: 'tiktok',
     },
     {
       id: 'throne',
       label: 'THRONE',
-      tagline: '{{ TODO: throne tagline }}',
-      href: '{{ TODO: throne url }}',
+      tagline: "things i'd love",
+      href: links.throne,
       icon: 'throne',
     },
     {
       id: 'discord',
       label: 'DISCORD',
-      tagline: '{{ TODO: discord tagline }}',
+      tagline: 'opening soon',
       href: '',
       icon: 'discord',
       comingSoon: true,
@@ -128,48 +129,63 @@ export const site = {
   about: {
     pixelLabel: 'about-me.exe',
     title: 'THINGS TO KNOW ABOUT ME',
-    // 15–30 mots — invitation à lire la fiche
-    intro: '{{ TODO: about intro }}',
+    intro:
+      'Think of this as my save-file stats — the silly details, the comfort stuff, and what I am probably doing at 1 a.m.',
     portrait: undefined as ImageMetadata | undefined,
+    portraitLabel: 'portrait.png',
     sheetLabel: 'character sheet',
     sheet: [
       { label: 'NAME', value: 'suki ♡' },
-      { label: 'CLASS', value: '{{ TODO: class }}' },
-      { label: 'CURRENT OBSESSION', value: '{{ TODO: obsession }}' },
-      { label: 'FUEL', value: '{{ TODO: fuel }}' },
-      { label: 'SLEEP SCHEDULE', value: '{{ TODO: sleep schedule }}' },
-      { label: 'WEAKNESS', value: '{{ TODO: weakness }}' },
+      { label: 'CLASS', value: 'support main (irl)' },
+      { label: 'CURRENT OBSESSION', value: 'honkai: star rail' },
+      { label: 'FUEL', value: 'iced matcha, always' },
+      { label: 'SLEEP SCHEDULE', value: '2am — 10am, maybe' },
+      { label: 'WEAKNESS', value: 'limited banners' },
     ] as SheetRow[],
     statsLabel: 'stats',
-    // Valeurs 0–10 — C5 du brief (6ᵉ stat à préciser)
     stats: [
-      { label: 'gaming', value: 0 },
-      { label: 'yapping', value: 0 },
-      { label: 'cooking', value: 0 },
-      { label: 'flirting', value: 0 },
-      { label: 'gacha', value: 0 },
-      { label: '{{ TODO: 6th stat }}', value: 0 },
+      { label: 'gaming', value: 8 },
+      { label: 'yapping', value: 9 },
+      { label: 'cooking', value: 2 },
+      { label: 'flirting', value: 6 },
+      { label: 'gacha', value: 8 },
+      { label: 'sleep', value: 10 },
     ] as Stat[],
     likesLabel: '♡ LIKES',
-    likes: ['{{ TODO: like 1 }}', '{{ TODO: like 2 }}', '{{ TODO: like 3 }}'],
+    likes: [
+      'matcha lattes',
+      'co-op lobbies',
+      'vn dialogue',
+      'rainy windows',
+      'gacha luck',
+      'oversized hoodies',
+      'late-night osts',
+    ],
     dislikesLabel: '✖ DISLIKES',
-    // Les limites passent ici, en douceur — C10
-    dislikes: ['{{ TODO: dislike 1 }}', '{{ TODO: dislike 2 }}', '{{ TODO: dislike 3 }}'],
+    dislikes: [
+      'spoilers',
+      'rude vibes',
+      'early mornings',
+      'custom requests',
+      'being rushed',
+      'loud notifications',
+      'meetup asks',
+    ],
     facts: [
       {
         icon: 'gamepad',
-        title: '{{ TODO: fact 1 title }}',
-        body: '{{ TODO: fact 1 body — games }}',
+        title: 'what i play',
+        body: 'Honkai: Star Rail daily, Genshin when a banner bullies me, and League with friends — I am not good, I just cannot stop.',
       },
       {
         icon: 'cup',
-        title: '{{ TODO: fact 2 title }}',
-        body: '{{ TODO: fact 2 body — comfort }}',
+        title: 'comfort zone',
+        body: 'Instant ramen with a soft egg, a rewatch of K-On!, and a blanket burrito on the couch. Peak Sunday energy.',
       },
       {
         icon: 'sparkle',
-        title: '{{ TODO: fact 3 title }}',
-        body: '{{ TODO: fact 3 body — content }}',
+        title: 'what i make',
+        body: 'Cozy selfies, quiet game clips, and long DM chats — the soft stuff lives on Fansly, the rest is just me being me.',
       },
     ] as Fact[],
   },
@@ -177,25 +193,24 @@ export const site = {
   contact: {
     pixelLabel: 'new message ✉',
     title: "LET'S DISCUSS !",
-    // 15–25 mots — rassurant, sans promesse de délai
-    intro: '{{ TODO: contact intro }}',
+    intro:
+      'If you just want to talk — no collabs, no business pitches — pick a channel below. I read messages when I am online.',
     channels: [
       {
         icon: 'fansly',
-        label: '{{ TODO: fansly dm label }}',
-        bestFor: '{{ TODO: fansly best for }}',
-        href: '{{ TODO: fansly url }}',
+        label: 'dm me on fansly',
+        bestFor: 'quick hello & chat',
+        href: links.fansly,
       },
       {
         icon: 'discord',
-        label: '{{ TODO: discord label }}',
-        bestFor: '{{ TODO: discord best for }}',
-        href: '{{ TODO: discord url }}',
+        label: 'join my discord',
+        bestFor: 'community hangouts',
+        href: links.discord,
         comingSoon: true,
       },
     ] as Channel[],
-    // 8–14 mots — le dernier mot lu sur la page (C13)
-    signoff: '{{ TODO: signoff }}',
+    signoff: 'thanks for reading this far — say hi sometime',
   },
 
   footer: {
@@ -204,7 +219,13 @@ export const site = {
     pixelLabel: 'end of file ✧',
   },
 
-  // Textes de la page outil /kitchen-sink (supprimée en phase 10)
+  notFound: {
+    pixelLabel: 'error.txt',
+    title: 'page not found',
+    message: 'this save file does not exist — maybe the route got corrupted.',
+    cta: 'back home',
+  },
+
   kitchenSink: {
     title: 'Kitchen Sink',
     subtitle: 'Nerd UI primitives — dev only',
