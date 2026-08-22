@@ -1,0 +1,19 @@
+{
+  "name": "suki ♡",
+  "short_name": "suki",
+  "theme_color": "#EEF1FA",
+  "background_color": "#EEF1FA",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

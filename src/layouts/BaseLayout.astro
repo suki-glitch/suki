@@ -4,12 +4,17 @@ import '@fontsource/zen-maru-gothic/latin-700.css';
 import '@fontsource-variable/quicksand/wght.css';
 import '@fontsource/dotgothic16/latin-400.css';
 import '../styles/global.css';
+import Meta from '../components/layout/Meta.astro';
+import SoundToggle from '../components/ui/SoundToggle.astro';
+import { site } from '../content/site.ts';
 
 interface Props {
   title?: string;
+  description?: string;
+  noindex?: boolean;
 }
 
-const { title = 'Suki' } = Astro.props;
+const { title = site.meta.title, description, noindex } = Astro.props;
 ---
 
 <!doctype html>
@@ -18,10 +23,16 @@ const { title = 'Suki' } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <Meta title={title} description={description} noindex={noindex} />
     <title>{title}</title>
   </head>
   <body>
+    <SoundToggle />
     <slot />
+    <script>
+      import '../scripts/site.ts';
+    </script>
+    <script defer is:inline src="/_vercel/insights/script.js"></script>
   </body>
 </html>

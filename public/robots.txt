@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suki-glitch-suki.vercel.app/sitemap.xml

@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://TODO-domaine.tld',
+  site: 'https://suki-glitch-suki.vercel.app',
   output: 'static',
   vite: {
     plugins: [tailwindcss()],
