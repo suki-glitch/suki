@@ -1,0 +1,14 @@
+---
+interface Props {
+  opacity?: number;
+}
+
+const { opacity = 0.08 } = Astro.props;
+---
+
+<div
+  class="absolute inset-0"
+  style={`opacity: ${opacity}; background-image: radial-gradient(circle, var(--color-ink-mute) 1px, transparent 1px); background-size: 12px 12px;`}
+  aria-hidden="true"
+>
+</div>

@@ -1,0 +1,26 @@
+---
+interface Props {
+  solid?: boolean;
+  padding?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+
+const { solid = false, padding = 'md', class: className } = Astro.props;
+
+const paddingClasses: Record<NonNullable<Props['padding']>, string> = {
+  sm: 'p-4',
+  md: 'p-6',
+  lg: 'p-8',
+};
+---
+
+<div
+  class:list={[
+    'rounded-[var(--radius-card)] shadow-[var(--shadow-soft)]',
+    solid ? 'glass-solid' : 'glass',
+    paddingClasses[padding],
+    className,
+  ]}
+>
+  <slot />
+</div>

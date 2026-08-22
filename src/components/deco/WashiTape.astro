@@ -1,0 +1,28 @@
+---
+interface Props {
+  position: 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right';
+  tone?: 'sakura' | 'mint' | 'butter';
+}
+
+const { position, tone = 'sakura' } = Astro.props;
+
+const positionClasses: Record<Props['position'], string> = {
+  'top-left': '-top-2 -left-3',
+  'top-right': '-top-2 -right-3',
+  'bottom-left': '-bottom-2 -left-3',
+  'bottom-right': '-bottom-2 -right-3',
+};
+
+const toneVar: Record<NonNullable<Props['tone']>, string> = {
+  sakura: 'var(--color-sakura)',
+  mint: 'var(--color-mint)',
+  butter: 'var(--color-butter)',
+};
+---
+
+<div
+  class:list={['pointer-events-none absolute z-10 h-[22px] w-[76px] -rotate-6 opacity-55', positionClasses[position]]}
+  style={`background: color-mix(in oklab, ${toneVar[tone]} 55%, white); clip-path: polygon(2% 8%, 98% 0%, 96% 92%, 4% 100%);`}
+  aria-hidden="true"
+>
+</div>

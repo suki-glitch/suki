@@ -1,0 +1,42 @@
+---
+interface Props {
+  speaker: string;
+  class?: string;
+}
+
+const { speaker, class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    'relative rounded-[var(--radius-row)] glass p-5 pt-7 shadow-[var(--shadow-soft)]',
+    'shadow-[inset_0_0_0_1px_rgb(255_255_255/0.75),inset_0_0_0_5px_color-mix(in_oklab,var(--color-periwinkle)_35%,transparent)]',
+    className,
+  ]}
+>
+  <div
+    class="absolute -top-px left-4 rounded-t-xl bg-sakura/18 px-3 py-1 text-sm font-medium text-ink"
+    style="font-family: var(--font-display);"
+  >
+    ♡ {speaker}
+  </div>
+
+  <div class="space-y-4 text-[15px] leading-[1.75] text-ink-soft md:text-base">
+    <slot />
+  </div>
+
+  {
+    Astro.slots.has('actions') && (
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <slot name="actions" />
+      </div>
+    )
+  }
+
+  <span
+    class="absolute right-4 bottom-3 text-ink-mute motion-safe:animate-[blink_1.2s_steps(2,jump-none)_infinite]"
+    aria-hidden="true"
+  >
+    ▾
+  </span>
+</div>

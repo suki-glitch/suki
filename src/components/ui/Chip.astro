@@ -1,0 +1,24 @@
+---
+interface Props {
+  tone: 'mint' | 'sakura' | 'periwinkle';
+  icon?: string;
+}
+
+const { tone, icon } = Astro.props;
+
+const toneClasses: Record<Props['tone'], string> = {
+  mint: 'bg-mint/16',
+  sakura: 'bg-sakura/16',
+  periwinkle: 'bg-periwinkle/16',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex items-center gap-1.5 rounded-[var(--radius-chip)] px-3 py-1.5 text-[13px] text-ink-soft',
+    toneClasses[tone],
+  ]}
+>
+  {icon && <span aria-hidden="true">{icon}</span>}
+  <slot />
+</span>

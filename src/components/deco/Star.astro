@@ -1,0 +1,23 @@
+---
+interface Props {
+  size?: number;
+  tone?: 'sakura' | 'butter' | 'mint' | 'periwinkle';
+}
+
+const { size = 16, tone = 'butter' } = Astro.props;
+
+const toneVar: Record<NonNullable<Props['tone']>, string> = {
+  sakura: 'var(--color-sakura)',
+  butter: 'var(--color-butter)',
+  mint: 'var(--color-mint)',
+  periwinkle: 'var(--color-periwinkle)',
+};
+---
+
+<span
+  class="inline-block leading-none select-none"
+  style={`font-size: ${size}px; color: ${toneVar[tone]};`}
+  aria-hidden="true"
+>
+  ✧
+</span>

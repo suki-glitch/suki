@@ -1,0 +1,12 @@
+---
+interface Props {
+  text: string;
+  align?: 'left' | 'center';
+}
+
+const { text, align = 'left' } = Astro.props;
+---
+
+<p class:list={['pixel-label m-0', align === 'center' && 'text-center']}>
+  {text}
+</p>

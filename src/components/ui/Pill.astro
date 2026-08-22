@@ -1,0 +1,55 @@
+---
+interface Props {
+  href?: string;
+  variant: 'primary' | 'ghost';
+  size?: 'md' | 'lg';
+  external?: boolean;
+  class?: string;
+}
+
+const {
+  href,
+  variant,
+  size = 'md',
+  external = false,
+  class: className,
+} = Astro.props;
+
+const sizeClasses: Record<NonNullable<Props['size']>, string> = {
+  md: 'min-h-11 px-5 py-2.5 text-sm',
+  lg: 'min-h-[52px] px-6 py-3 text-[15px] md:text-base',
+};
+
+const variantClasses: Record<Props['variant'], string> = {
+  primary:
+    'bg-sakura text-ink shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-lift)] active:scale-[0.99]',
+  ghost:
+    'border border-periwinkle/35 bg-surface-solid/80 text-ink-soft hover:bg-surface-solid',
+};
+
+const classes = [
+  'inline-flex items-center justify-center rounded-full font-medium transition-[transform,box-shadow,background-color] duration-[220ms] [transition-timing-function:var(--ease-soft)]',
+  'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-periwinkle',
+  sizeClasses[size],
+  variantClasses[variant],
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+
+const externalAttrs = external
+  ? { target: '_blank', rel: 'noopener noreferrer' as const }
+  : {};
+---
+
+{
+  href ? (
+    <a href={href} class={classes} {...externalAttrs}>
+      <slot />
+    </a>
+  ) : (
+    <button type="button" class={classes}>
+      <slot />
+    </button>
+  )
+}

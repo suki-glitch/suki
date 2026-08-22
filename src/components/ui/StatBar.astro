@@ -1,0 +1,37 @@
+---
+interface Props {
+  label: string;
+  value: number;
+  showValue?: boolean;
+}
+
+const { label, value, showValue = true } = Astro.props;
+
+const clamped = Math.max(0, Math.min(10, Math.round(value)));
+const segments = Array.from({ length: 10 }, (_, i) => i < clamped);
+---
+
+<div class="flex items-center gap-3" data-stat={label} data-stat-value={clamped}>
+  <span class="pixel-label w-16 shrink-0 normal-case">{label}</span>
+  <div
+    class="flex flex-1 gap-[3px]"
+    role="img"
+    aria-label={`${label}: ${clamped} out of 10`}
+  >
+    {
+      segments.map((filled) => (
+        <span
+          class:list={[
+            'h-[14px] w-2 rounded-[3px]',
+            filled ? 'bg-sakura' : 'bg-periwinkle/20',
+          ]}
+        />
+      ))
+    }
+  </div>
+  {
+    showValue && (
+      <span class="pixel-label w-8 shrink-0 text-right normal-case">{clamped}/10</span>
+    )
+  }
+</div>
