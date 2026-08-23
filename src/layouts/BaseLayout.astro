@@ -4,6 +4,7 @@ import '@fontsource/zen-maru-gothic/latin-700.css';
 import '@fontsource-variable/quicksand/wght.css';
 import '@fontsource/dotgothic16/latin-400.css';
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import Meta from '../components/layout/Meta.astro';
 import { site } from '../content/site.ts';
 import { getImage } from 'astro:assets';
@@ -36,14 +37,12 @@ const bgStyle = `--site-bg-image: url('${optimized.src}');`;
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <Meta title={title} description={description} noindex={noindex} />
     <title>{title}</title>
+    <Analytics />
   </head>
   <body>
     <slot />
     <script>
       import '../scripts/site.ts';
     </script>
-    {import.meta.env.PROD && (
-      <script defer is:inline src="/_vercel/insights/script.js"></script>
-    )}
   </body>
 </html>
