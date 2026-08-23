@@ -5,8 +5,9 @@ import '@fontsource-variable/quicksand/wght.css';
 import '@fontsource/dotgothic16/latin-400.css';
 import '../styles/global.css';
 import Meta from '../components/layout/Meta.astro';
-import SoundToggle from '../components/ui/SoundToggle.astro';
 import { site } from '../content/site.ts';
+import { getImage } from 'astro:assets';
+import siteBg from '../assets/site-bg.jpg';
 
 interface Props {
   title?: string;
@@ -15,10 +16,19 @@ interface Props {
 }
 
 const { title = site.meta.title, description, noindex } = Astro.props;
+
+const optimized = await getImage({
+  src: siteBg,
+  width: 736,
+  format: 'webp',
+  quality: 88,
+});
+
+const bgStyle = `--site-bg-image: url('${optimized.src}');`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" style={bgStyle}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -28,7 +38,6 @@ const { title = site.meta.title, description, noindex } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <SoundToggle />
     <slot />
     <script>
       import '../scripts/site.ts';

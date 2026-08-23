@@ -1,0 +1,607 @@
+---
+import { Image } from 'astro:assets';
+import MailAboutProfile from './MailAboutProfile.astro';
+import MailContactPanel from './MailContactPanel.astro';
+import mailSticker from '../../assets/window/mail-sticker.png';
+import inboxDeco from '../../assets/window/inbox.jpg';
+import { site } from '../../content/site.ts';
+
+const { folders, inbox, title, ui } = site.window;
+---
+
+<div class="mail-client" data-mail-client data-mail-view="menu">
+  <div class="mail-client__frame">
+    <header class="mail-client__titlebar">
+      <div class="mail-client__dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <span class="mail-client__title">{title}</span>
+      <div class="mail-client__controls" aria-hidden="true">
+        <span>─</span><span>□</span><span>×</span>
+      </div>
+    </header>
+
+    <div class="mail-client__layout">
+      <aside class="mail-client__sidebar" data-mail-sidebar>
+        <p class="mail-client__sidebar-label">{ui.sidebarLabel}</p>
+        <ul class="mail-client__folders" role="tablist" aria-label={ui.foldersAria}>
+          {
+            folders.map((folder) => (
+              <li role="presentation">
+                <button
+                  type="button"
+                  role="tab"
+                  class="mail-folder"
+                  data-mail-folder={folder.id}
+                  aria-selected="false"
+                  aria-controls={`mail-panel-${folder.id}`}
+                  id={`mail-tab-${folder.id}`}
+                >
+                  <span class="mail-folder__label">{folder.label}</span>
+                  <span class="mail-folder__preview">{folder.preview}</span>
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+
+      <div class="mail-client__main" data-mail-main>
+        <button type="button" class="mail-back" data-mail-back aria-label={ui.backAria}>
+          {ui.backLabel}
+        </button>
+
+        <article
+          id="mail-panel-inbox"
+          class="mail-panel mail-panel--inbox"
+          role="tabpanel"
+          aria-labelledby="mail-tab-inbox"
+          data-mail-panel="inbox"
+          hidden
+        >
+          <header class="mail-message__header">
+            <div class="mail-message__meta">
+              <p class="mail-message__from">
+                <span class="mail-message__key">{ui.fromKey}</span> {inbox.from}
+              </p>
+              <p class="mail-message__subject">
+                <span class="mail-message__key">{ui.subjectKey}</span> {inbox.subject}
+              </p>
+            </div>
+            <time class="mail-message__date">{inbox.date}</time>
+          </header>
+          <div class="mail-message__body">
+            {inbox.body.split('\n\n').map((para) => (
+              <p>{para}</p>
+            ))}
+          </div>
+          <div class="mail-inbox-deco" aria-hidden="true">
+            <Image
+              src={inboxDeco}
+              alt=""
+              widths={[120, 180, 240]}
+              sizes="(min-width: 768px) 7.5rem, 5.5rem"
+              class="mail-inbox-deco__img"
+              loading="lazy"
+            />
+          </div>
+        </article>
+
+        <article
+          id="mail-panel-about"
+          class="mail-panel mail-panel--about"
+          role="tabpanel"
+          aria-labelledby="mail-tab-about"
+          data-mail-panel="about"
+          hidden
+        >
+          <MailAboutProfile />
+        </article>
+
+        <article
+          id="mail-panel-contact"
+          class="mail-panel mail-panel--contact"
+          role="tabpanel"
+          aria-labelledby="mail-tab-contact"
+          data-mail-panel="contact"
+          hidden
+        >
+          <MailContactPanel />
+        </article>
+      </div>
+    </div>
+
+    <div class="mail-sticker" aria-hidden="true">
+      <Image
+        src={mailSticker}
+        alt=""
+        widths={[160, 240, 320]}
+        sizes="(min-width: 768px) 200px, 140px"
+        class="mail-sticker__img"
+        loading="lazy"
+      />
+    </div>
+  </div>
+</div>
+
+<script>
+  function initMailClient() {
+    const root = document.querySelector<HTMLElement>('[data-mail-client]');
+    if (!root) return;
+
+    const mq = window.matchMedia('(max-width: 767px)');
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-mail-folder]');
+    const panels = root.querySelectorAll<HTMLElement>('[data-mail-panel]');
+    const backBtn = root.querySelector<HTMLButtonElement>('[data-mail-back]');
+
+    function activateFolder(id: string) {
+      tabs.forEach((tab) => {
+        const active = tab.dataset.mailFolder === id;
+        tab.classList.toggle('is-active', active);
+        tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+
+      panels.forEach((panel) => {
+        const show = panel.dataset.mailPanel === id;
+        panel.classList.toggle('is-active', show);
+        panel.hidden = !show;
+      });
+    }
+
+    function clearFolders() {
+      tabs.forEach((tab) => {
+        tab.classList.remove('is-active');
+        tab.setAttribute('aria-selected', 'false');
+      });
+      panels.forEach((panel) => {
+        panel.classList.remove('is-active');
+        panel.hidden = true;
+      });
+    }
+
+    function applyLayout() {
+      if (mq.matches) {
+        if (root.dataset.mailView === 'desktop') {
+          root.dataset.mailView = 'menu';
+          clearFolders();
+        }
+      } else {
+        root.dataset.mailView = 'desktop';
+        activateFolder('inbox');
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.dataset.mailFolder;
+        if (!id) return;
+        activateFolder(id);
+        if (mq.matches) root.dataset.mailView = 'content';
+      });
+    });
+
+    backBtn?.addEventListener('click', () => {
+      root.dataset.mailView = 'menu';
+    });
+
+    mq.addEventListener('change', applyLayout);
+    applyLayout();
+  }
+
+  initMailClient();
+  document.addEventListener('astro:page-load', initMailClient);
+</script>
+
+<style>
+  .mail-client {
+    --mw-pink: #f49ab0;
+    --mw-pink-dark: #e07f9a;
+    --mw-pink-deep: #c2607c;
+    --mw-border: 5px;
+    position: relative;
+    filter: drop-shadow(0 16px 36px rgb(194 96 124 / 0.2));
+  }
+
+  .mail-client__frame {
+    position: relative;
+    overflow: visible;
+    border: var(--mw-border) solid var(--mw-pink);
+    border-radius: 12px;
+    background: #fff;
+  }
+
+  .mail-client__layout {
+    overflow: hidden;
+    border-radius: 0 0 7px 7px;
+  }
+
+  .mail-client__titlebar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.75rem;
+    padding: 0.45rem 0.85rem;
+    background: linear-gradient(180deg, #ffd4e2 0%, var(--mw-pink) 50%, var(--mw-pink-dark) 100%);
+    border-bottom: 2px solid var(--mw-pink-deep);
+  }
+
+  .mail-client__dots {
+    display: flex;
+    gap: 0.35rem;
+  }
+
+  .mail-client__dots span {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.75);
+  }
+
+  .mail-client__title {
+    flex: 1;
+    font-family: var(--font-pixel);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+    text-align: center;
+    text-shadow: 0 1px 0 rgb(194 96 124 / 0.4);
+  }
+
+  .mail-client__controls {
+    display: flex;
+    gap: 0.3rem;
+    font-family: var(--font-pixel);
+    font-size: 11px;
+    color: #fff;
+  }
+
+  .mail-client__controls span {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1.5px solid rgb(255 255 255 / 0.5);
+    border-radius: 4px;
+    background: rgb(255 255 255 / 0.2);
+  }
+
+  .mail-client__layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 22rem;
+  }
+
+  .mail-client__sidebar {
+    border-bottom: 1px solid rgb(244 154 176 / 0.28);
+    background: #fff9fb;
+    padding: 0.75rem;
+  }
+
+  .mail-client__sidebar-label {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-ink-mute);
+  }
+
+  .mail-client__folders {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .mail-folder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.15rem;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background 180ms var(--ease-soft),
+      border-color 180ms var(--ease-soft);
+  }
+
+  .mail-folder:hover {
+    background: rgb(244 154 176 / 0.1);
+  }
+
+  .mail-folder.is-active {
+    background: #fff;
+    border-color: rgb(244 154 176 / 0.45);
+    box-shadow: 0 2px 8px -4px rgb(194 96 124 / 0.25);
+  }
+
+  .mail-folder__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  .mail-folder__preview {
+    font-size: 12px;
+    color: var(--color-ink-mute);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+
+  .mail-back {
+    display: none;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.85rem;
+    padding: 0.45rem 0.65rem;
+    border: 1px solid rgb(244 154 176 / 0.4);
+    border-radius: 6px;
+    background: #fff9fb;
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mw-pink-deep);
+    cursor: pointer;
+  }
+
+  .mail-client__main {
+    flex: 1;
+    min-width: 0;
+    background: #fff;
+  }
+
+  .mail-panel {
+    display: none;
+    padding: 1.25rem;
+    animation: mail-fade 220ms var(--ease-soft);
+  }
+
+  .mail-panel.is-active {
+    display: block;
+  }
+
+  @keyframes mail-fade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .mail-message__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgb(244 154 176 / 0.25);
+    margin-bottom: 1rem;
+  }
+
+  .mail-message__from,
+  .mail-message__subject {
+    margin: 0;
+    font-size: 15px;
+    color: var(--color-ink);
+  }
+
+  .mail-message__key {
+    font-family: var(--font-pixel);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-mute);
+    margin-right: 0.35rem;
+  }
+
+  .mail-message__date {
+    font-size: 12px;
+    color: var(--color-ink-mute);
+  }
+
+  .mail-message__body p {
+    margin: 0 0 1rem;
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--color-ink-soft);
+  }
+
+  .mail-panel--inbox .mail-message__body {
+    padding-right: 3.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .mail-panel--about {
+    padding: 0.85rem;
+  }
+
+  .mail-panel--contact {
+    padding: 0.85rem;
+  }
+
+  .mail-panel--inbox {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .mail-inbox-deco {
+    position: absolute;
+    right: 0.35rem;
+    bottom: -0.85rem;
+    width: 5.5rem;
+    pointer-events: none;
+    opacity: 0.9;
+  }
+
+  .mail-inbox-deco__img,
+  .mail-inbox-deco :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 768px) {
+    .mail-panel--about {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .mail-panel--contact {
+      padding: 1.25rem 1.5rem;
+    }
+
+    .mail-inbox-deco {
+      width: 7rem;
+      right: 0.5rem;
+      bottom: -1.1rem;
+      opacity: 0.95;
+    }
+
+    .mail-panel--inbox .mail-message__body {
+      padding-right: 5rem;
+      padding-bottom: 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mail-panel--about {
+      padding: 1.5rem 1.75rem;
+    }
+
+    .mail-panel--contact {
+      padding: 1.5rem 1.75rem;
+    }
+
+    .mail-inbox-deco {
+      width: 7.5rem;
+      bottom: -1.25rem;
+    }
+  }
+
+  .mail-sticker {
+    position: absolute;
+    left: -1.25rem;
+    bottom: -1.5rem;
+    z-index: 30;
+    pointer-events: none;
+    transform: rotate(-7deg);
+    filter: drop-shadow(0 8px 14px rgb(62 58 82 / 0.18));
+  }
+
+  .mail-sticker__img,
+  .mail-sticker :global(img) {
+    display: block;
+    width: 8.5rem;
+    height: auto;
+    border-radius: 4px;
+  }
+
+  /* Mobile: menu ↔ content */
+  @media (max-width: 767px) {
+    .mail-client[data-mail-view='menu'] .mail-client__main {
+      display: none;
+    }
+
+    .mail-client[data-mail-view='content'] .mail-client__sidebar {
+      display: none;
+    }
+
+    .mail-client[data-mail-view='content'] .mail-back {
+      display: inline-flex;
+    }
+
+    .mail-client[data-mail-view='content'] .mail-client__main {
+      display: block;
+      padding: 1rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .mail-client__layout {
+      flex-direction: row;
+      min-height: 28rem;
+    }
+
+    .mail-client__sidebar {
+      width: 14rem;
+      flex-shrink: 0;
+      border-bottom: none;
+      border-right: 1px solid rgb(244 154 176 / 0.28);
+      padding: 1rem;
+    }
+
+    .mail-panel {
+      padding: 1.5rem 1.75rem;
+    }
+
+    .mail-sticker :global(img) {
+      width: 11rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .mail-client__titlebar {
+      min-height: 3.25rem;
+      padding: 0.55rem 1.1rem;
+    }
+
+    .mail-client__title {
+      font-size: 13px;
+    }
+
+    .mail-client__layout {
+      min-height: 32rem;
+    }
+
+    .mail-client__sidebar {
+      width: 17rem;
+      padding: 1.25rem;
+    }
+
+    .mail-folder {
+      padding: 0.8rem 0.9rem;
+    }
+
+    .mail-folder__label {
+      font-size: 16px;
+    }
+
+    .mail-folder__preview {
+      font-size: 13px;
+    }
+
+    .mail-panel {
+      padding: 2rem 2.25rem;
+    }
+
+    .mail-panel--about {
+      padding: 1.75rem 2rem;
+    }
+
+    .mail-panel--contact {
+      padding: 1.75rem 2rem;
+    }
+
+    .mail-sticker {
+      left: -1.75rem;
+      bottom: -2rem;
+    }
+
+    .mail-sticker :global(img) {
+      width: 13rem;
+    }
+  }
+</style>

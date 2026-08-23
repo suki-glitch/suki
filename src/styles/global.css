@@ -89,12 +89,17 @@
     font-family: var(--font-body);
     font-weight: 400;
     line-height: 1.75;
-    background-color: var(--color-mist);
-    background-image:
-      radial-gradient(60rem 40rem at 12% 8%, color-mix(in oklab, var(--color-sakura) 18%, transparent), transparent 70%),
-      radial-gradient(50rem 36rem at 88% 30%, color-mix(in oklab, var(--color-periwinkle) 20%, transparent), transparent 70%),
-      linear-gradient(170deg, var(--color-lilac-haze) 0%, var(--color-sky-milk) 45%, var(--color-petal) 100%);
+    background-color: #fff;
+    background-image: var(--site-bg-image);
+    background-repeat: repeat;
+    background-size: 736px 552px;
     background-attachment: fixed;
+  }
+
+  @media (max-width: 640px) {
+    body {
+      background-size: 368px 276px;
+    }
   }
 
   /* grain : supprime le banding des dégradés pastel */
@@ -135,6 +140,7 @@
   }
 
   #hero,
+  #window,
   #about,
   #contact {
     scroll-margin-top: 96px;
@@ -189,31 +195,17 @@
 
   @media (pointer: fine) {
     .social-link:not(.social-link--soon):hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-lift);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px -4px rgb(122 112 168 / 0.32);
     }
 
     .social-link:not(.social-link--soon):hover .social-link__thumb-img {
-      transform: scale(1.05);
-    }
-
-    .social-link:not(.social-link--soon):hover .social-link__icon {
-      transform: rotate(-6deg);
-    }
-
-    .social-link:not(.social-link--soon):hover .social-link__star {
-      opacity: 1;
+      transform: scale(1.04);
     }
   }
 
-  .social-link__thumb-img,
-  .social-link__icon {
+  .social-link__thumb-img {
     transition: transform 220ms var(--ease-soft);
-  }
-
-  .social-link__star {
-    opacity: 0;
-    transition: opacity 220ms var(--ease-soft);
   }
 
   .contact-card {
@@ -270,40 +262,6 @@
     }
   }
 
-  .sound-toggle {
-    position: fixed;
-    top: max(1.25rem, env(safe-area-inset-top, 0px));
-    right: max(1.25rem, env(safe-area-inset-right, 0px));
-    z-index: 70;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    width: 2.25rem;
-    height: 2.25rem;
-    border: none;
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.72);
-    color: var(--color-ink-soft);
-    box-shadow: var(--shadow-soft);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    transition: box-shadow 220ms var(--ease-soft);
-  }
-
-  .sound-toggle:hover {
-    box-shadow: var(--shadow-lift);
-  }
-
-  .sound-toggle:focus-visible {
-    outline: 2px solid var(--color-periwinkle);
-    outline-offset: 3px;
-  }
-}
-
-@media (pointer: fine) {
-  .sound-toggle {
-    display: flex;
-  }
 }
 
 /* curseur étoile — desktop uniquement */

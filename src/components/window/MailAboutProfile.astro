@@ -1,0 +1,463 @@
+---
+import { Image } from 'astro:assets';
+import heroAvatar from '../../assets/hero/profile-photo.jpg';
+import IconUser from '../icons/IconUser.astro';
+import IconIdCard from '../icons/IconIdCard.astro';
+import IconBirthday from '../icons/IconBirthday.astro';
+import IconGlobe from '../icons/IconGlobe.astro';
+import IconMail from '../icons/IconMail.astro';
+import type { ProfileFieldIcon } from '../../content/site.ts';
+import { site } from '../../content/site.ts';
+
+const fieldIcons: Record<ProfileFieldIcon, typeof IconUser> = {
+  user: IconUser,
+  id: IconIdCard,
+  birthday: IconBirthday,
+  globe: IconGlobe,
+};
+
+const { profilePage } = site.about;
+const {
+  username,
+  lastOnline,
+  messageLabel,
+  messageHref,
+  accountTitle,
+  aboutTitle,
+  fields,
+  bioTitle,
+  bio,
+  abilitiesTitle,
+  abilities,
+  galleryTitle,
+  gallery,
+} = profilePage;
+---
+
+<div class="y2k-profile">
+  <header class="y2k-profile__header">
+    <div class="y2k-profile__avatar">
+      <Image
+        src={heroAvatar}
+        alt=""
+        widths={[80, 120, 160]}
+        sizes="4.5rem"
+        class="y2k-profile__avatar-img"
+        loading="lazy"
+      />
+    </div>
+    <div class="y2k-profile__identity">
+      <h2 class="y2k-profile__name">{username}</h2>
+      <p class="y2k-profile__status">{lastOnline}</p>
+      <a
+        href={messageHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="y2k-profile__message"
+      >
+        <span class="y2k-profile__message-icon" aria-hidden="true">
+          <IconMail class="h-3.5 w-3.5" />
+        </span>
+        {messageLabel}
+      </a>
+      <button type="button" class="y2k-profile__more" disabled>
+        {site.ui.moreInfo} <span aria-hidden="true">▾</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="y2k-account" aria-labelledby="y2k-account-title">
+    <h3 id="y2k-account-title" class="y2k-account__title">{accountTitle}</h3>
+
+    <div class="y2k-account__body">
+      <div class="y2k-account__main">
+        <div class="y2k-box">
+          <p class="y2k-box__label">{aboutTitle}</p>
+          <ul class="y2k-fields">
+            {
+              fields.map((field) => {
+                const FieldIcon = fieldIcons[field.icon];
+                return (
+                  <li class="y2k-field">
+                    <span class="y2k-field__icon" aria-hidden="true">
+                      <FieldIcon class="h-3.5 w-3.5" />
+                    </span>
+                    <span class="y2k-field__value">{field.value}</span>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </div>
+
+        <div class="y2k-box y2k-box--bio">
+          <p class="y2k-box__label">{bioTitle}</p>
+          <p class="y2k-bio">{bio}</p>
+        </div>
+      </div>
+
+      <aside class="y2k-account__rail" aria-labelledby="y2k-abilities-title">
+        <p id="y2k-abilities-title" class="y2k-box__label y2k-box__label--rail">{abilitiesTitle}</p>
+        <ul class="y2k-abilities">
+          {
+            abilities.map((ability) => (
+              <li class="y2k-ability">
+                <span class="y2k-ability__icon" aria-hidden="true">
+                  <Image
+                    src={ability.icon}
+                    alt=""
+                    widths={[32, 48, 64]}
+                    sizes="2rem"
+                    class="y2k-ability__icon-img"
+                    loading="lazy"
+                  />
+                </span>
+                <span class="y2k-ability__label">{ability.label}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="y2k-gallery" aria-labelledby="y2k-gallery-title">
+    <h3 id="y2k-gallery-title" class="y2k-gallery__title">{galleryTitle}</h3>
+    <div class="y2k-gallery__grid">
+      {
+        gallery.map((item) => (
+          <div class:list={['y2k-gallery__cell', item.wide && 'y2k-gallery__cell--wide']}>
+            <Image
+              src={item.image}
+              alt=""
+              widths={[200, 400, 600]}
+              sizes={item.wide ? '(min-width: 768px) 480px, 100vw' : '(min-width: 768px) 200px, 45vw'}
+              class="y2k-gallery__img"
+              loading="lazy"
+            />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</div>
+
+<style>
+  .y2k-profile {
+    --y2k-pink: #e889a8;
+    --y2k-pink-deep: #c2607c;
+    --y2k-pink-soft: #fff0f5;
+    --y2k-border: 1.5px solid var(--y2k-pink);
+    color: var(--color-ink);
+  }
+
+  .y2k-profile__header {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.85rem;
+    margin-bottom: 1rem;
+    border: var(--y2k-border);
+    background: #fff;
+  }
+
+  .y2k-profile__avatar {
+    flex-shrink: 0;
+    width: 4.5rem;
+    height: 4.5rem;
+    overflow: hidden;
+    border: var(--y2k-border);
+    background: var(--y2k-pink-soft);
+  }
+
+  .y2k-profile__avatar-img,
+  .y2k-profile__avatar :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .y2k-profile__name {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--y2k-pink-deep);
+  }
+
+  .y2k-profile__status {
+    margin: 0.2rem 0 0.65rem;
+    font-size: 12px;
+    color: var(--color-ink-mute);
+  }
+
+  .y2k-profile__message {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border: var(--y2k-border);
+    background: var(--y2k-pink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--y2k-pink-deep);
+    text-decoration: none;
+    transition: background 180ms var(--ease-soft);
+  }
+
+  .y2k-profile__message:hover {
+    background: rgb(244 154 176 / 0.22);
+  }
+
+  .y2k-profile__message-icon {
+    display: grid;
+    place-items: center;
+  }
+
+  .y2k-profile__more {
+    display: block;
+    margin-top: 0.35rem;
+    padding: 0;
+    border: none;
+    background: none;
+    font-size: 12px;
+    color: var(--y2k-pink-deep);
+    text-decoration: underline;
+    cursor: default;
+    opacity: 0.7;
+  }
+
+  .y2k-account {
+    border: var(--y2k-border);
+    background: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .y2k-account__title {
+    margin: 0;
+    padding: 0.45rem 0.75rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--y2k-pink-deep);
+    background: linear-gradient(180deg, #ffe8f0 0%, #ffd6e4 100%);
+    border-bottom: var(--y2k-border);
+  }
+
+  .y2k-account__body {
+    display: grid;
+    gap: 0.85rem;
+    padding: 0.85rem;
+  }
+
+  .y2k-account__main {
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .y2k-box {
+    padding: 0.65rem;
+    border: var(--y2k-border);
+    background: #fff;
+  }
+
+  .y2k-box__label {
+    margin: 0 0 0.55rem;
+    padding: 0.2rem 0.45rem;
+    display: inline-block;
+    border: var(--y2k-border);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--y2k-pink-deep);
+    background: var(--y2k-pink-soft);
+  }
+
+  .y2k-fields {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .y2k-field {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 13px;
+    color: var(--color-ink-soft);
+  }
+
+  .y2k-field__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--y2k-pink-deep);
+  }
+
+  .y2k-bio {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--color-ink-soft);
+    font-style: italic;
+  }
+
+  .y2k-account__rail {
+    display: grid;
+    gap: 0.55rem;
+    align-content: start;
+    padding: 0.65rem;
+    border: var(--y2k-border);
+    background: var(--y2k-pink-soft);
+  }
+
+  .y2k-box__label--rail {
+    margin-bottom: 0.15rem;
+  }
+
+  .y2k-abilities {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .y2k-ability {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.5rem;
+    border: var(--y2k-border);
+    background: #fff;
+  }
+
+  .y2k-ability__icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    overflow: hidden;
+    border: var(--y2k-border);
+    border-radius: 6px;
+    background: var(--y2k-pink-soft);
+  }
+
+  .y2k-ability__icon-img,
+  .y2k-ability__icon :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .y2k-ability__label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    text-transform: lowercase;
+  }
+
+  .y2k-gallery {
+    padding: 0.75rem;
+    border: var(--y2k-border);
+    background: #fff;
+  }
+
+  .y2k-gallery__title {
+    margin: 0 0 0.65rem;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--y2k-pink-deep);
+  }
+
+  .y2k-gallery__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.45rem;
+  }
+
+  .y2k-gallery__cell {
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: var(--y2k-border);
+    background: var(--y2k-pink-soft);
+  }
+
+  .y2k-gallery__cell--wide {
+    grid-column: 1 / -1;
+    aspect-ratio: 2.4 / 1;
+  }
+
+  .y2k-gallery__img,
+  .y2k-gallery__cell :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (min-width: 640px) {
+    .y2k-profile__header {
+      padding: 1rem;
+      gap: 1rem;
+    }
+
+    .y2k-profile__avatar {
+      width: 5.25rem;
+      height: 5.25rem;
+    }
+
+    .y2k-profile__name {
+      font-size: 1.35rem;
+    }
+
+    .y2k-account__body {
+      grid-template-columns: 1fr minmax(10rem, 12.5rem);
+      gap: 0.75rem;
+      padding: 1rem;
+    }
+
+    .y2k-account__title {
+      font-size: 14px;
+    }
+
+    .y2k-field,
+    .y2k-bio {
+      font-size: 14px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .y2k-profile__avatar {
+      width: 5.75rem;
+      height: 5.75rem;
+    }
+
+    .y2k-profile__name {
+      font-size: 1.5rem;
+    }
+
+    .y2k-account__body {
+      grid-template-columns: 1fr 13.5rem;
+      padding: 1.15rem;
+    }
+
+    .y2k-gallery__grid {
+      gap: 0.55rem;
+    }
+
+    .y2k-gallery {
+      padding: 1rem;
+    }
+  }
+</style>

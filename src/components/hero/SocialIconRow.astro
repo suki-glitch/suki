@@ -1,0 +1,47 @@
+---
+import type { SocialLink as SocialLinkType } from '../../content/site.ts';
+import IconFansly from '../icons/IconFansly.astro';
+import IconInstagram from '../icons/IconInstagram.astro';
+import IconTiktok from '../icons/IconTiktok.astro';
+import IconDiscord from '../icons/IconDiscord.astro';
+import IconThrone from '../icons/IconThrone.astro';
+import { site } from '../../content/site.ts';
+
+interface Props {
+  links: SocialLinkType[];
+}
+
+const { links } = Astro.props;
+
+const icons = {
+  fansly: IconFansly,
+  instagram: IconInstagram,
+  tiktok: IconTiktok,
+  discord: IconDiscord,
+  throne: IconThrone,
+} as const;
+
+const activeLinks = links.filter((link) => link.href && !link.comingSoon);
+---
+
+{
+  activeLinks.length > 0 && (
+    <nav aria-label={site.ui.socialNavAria} class="flex items-center justify-center gap-5 sm:gap-6">
+      {activeLinks.map((link) => {
+        const Icon = icons[link.icon];
+        return (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-sakura-ink transition-opacity duration-200 hover:opacity-70"
+            aria-label={link.label}
+          >
+            <Icon class="h-[1.35rem] w-[1.35rem] sm:h-6 sm:w-6 lg:h-7 lg:w-7" />
+            <span class="sr-only">{site.ui.newTab}</span>
+          </a>
+        );
+      })}
+    </nav>
+  )
+}
